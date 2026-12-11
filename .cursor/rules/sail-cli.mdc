@@ -1,0 +1,25 @@
+---
+description: SailPoint ISC API access exclusively via sail CLI (no PAT secrets in .env files)
+alwaysApply: true
+---
+
+# ISC API über SailPoint CLI (`sail`)
+
+In diesem Projekt (`sail-cli-tools`) werden **keine PAT-Secrets** in `.env.*`-Dateien gespeichert und keine eigenen OAuth-/Token-Flows mit `requests` + `getToken` gebaut.
+
+## Authentifizierung & API-Aufrufe
+
+- Alle ISC-API-Aufrufe laufen über `sailCliRunner.sail_api()` bzw. `sailCliRunner.run_sail()` (intern `sail api get/post/put/patch/delete`).
+- Environments werden über `sailCliRunner.ensure_sail_env(env_name)` sichergestellt. Fehlt die Environment in `~/.sailpoint/config.yaml`, fragt sie nach einem ISC Access Token (wie `newEnvironment.py`), legt ein PAT in ISC an und registriert die Environment in `sail`.
+- Skripte mit `uv run <skript>.py --env <tenant>` ausführen (PEP-723 `# /// script` Header).
+
+## Rolle der `.env.<tenant>`-Dateien
+
+- `.env.<tenant>` enthält **ausschließlich nicht-geheime Zusatzinformationen** (z. B. `sail.createdAt`, `sail.patId`, `sail.patName`, `sail.createdBy`, `owner`, Notizen).
+- Lesen/Schreiben über `load_env_metadata()` / `update_env_metadata()` aus `sailCliRunner.py`.
+- Niemals `secret` oder Access-Tokens in `.env.*`, Logs, Chat oder Commits schreiben.
+
+## Kommentare, Docstrings und Beispiele
+
+- In Kommentaren, Docstrings, Beispielen, README und Commit-Messages **keine echten Tenant-IDs** verwenden (z. B. echte Tenant-Namen wie `company<nummer>-poc`, Org-Namen, PAT-IDs, UUIDs, Base-URLs echter Tenants).
+- Stattdessen Platzhalter verwenden: `<tenant-name>`, `example-poc`, `https://example-poc.api.identitynow-demo.com`, `<pat-id>`.
