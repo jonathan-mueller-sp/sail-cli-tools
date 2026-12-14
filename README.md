@@ -1,24 +1,26 @@
 # sail-cli-tools
 
-Werkzeuge für SailPoint Identity Security Cloud (ISC) — ausschließlich über die SailPoint CLI (`sail`).
+Tools for SailPoint Identity Security Cloud (ISC) powered exclusively by the SailPoint CLI (`sail`).
 
-- **PATs / Credentials** liegen ausschließlich in der `sail`-CLI (niemals in `.env.*`).
-- **`.env.<tenant>`** speichert nur nicht-geheime Zusatzinformationen (z. B. wann die `sail`-Environment erstellt wurde, mit welcher PAT-ID und von welchem Nutzer).
+- **PATs / Credentials** are stored exclusively in the `sail` CLI (never in `.env.*`).
+- **`.env.<tenant>`** stores non-secret metadata only (e.g. when the `sail` environment was created, which PAT ID was used, and by which user).
 
-| Datei | Zweck |
+| File | Purpose |
 |---|---|
-| `sailCliRunner.py` | Zentrale Helfer (`sail_api`, `run_sail`, `ensure_sail_env`, `load_env_metadata`, `update_env_metadata`). Legt fehlende `sail`-Environments per ISC Access Token an. |
-| `sailTenantSummary.py` | Beispielskript: kurze Tenant-Zusammenfassung (Sources, Identity Profiles, Identities, Transforms + Metadaten). |
-| `newEnvironment.py` | Liest ISC Access Token (Zwischenablage, Datei oder stdin) und dekodiert es. |
-| `newSailCli.py` | Steuert den interaktiven Dialog von `sail env create`. |
-| `.cursor/rules/sail-cli.mdc` | Cursor-Rule für dieses Projekt. |
+| `sailCliRunner.py` | Core helpers (`sail_api`, `run_sail`, `ensure_sail_env`, `load_env_metadata`, `update_env_metadata`). Creates missing `sail` environments from an ISC access token. |
+| `sailTenantSummary.py` | Example script: short tenant summary (sources, identity profiles, identities, transforms, and metadata). |
+| `checkSailEnvs.py` | Checks one or all `sail` environments for reachability and optionally removes expired ones after confirmation (`sail env delete` + `.env.<name>`). |
+| `newEnvironment.py` | Reads an ISC access token (clipboard, file, or stdin) and decodes it. |
+| `newSailCli.py` | Drives the interactive `sail env create` prompt sequence. |
+| `.cursor/rules/sail-cli.mdc` | Cursor project rule. |
+| `.cursor/skills/sail-cli-workflow/SKILL.md` | Cursor agent skill for managing `sail` environments and authoring new scripts. |
 
-## Setup auf einem frischen Mac
+## Setup on a Fresh Mac
 
-Kein manuelles `venv` nötig. `uv` legt die Umgebung beim ersten Start automatisch an (PEP-723 Header in den Skripten).
+No manual `venv` required. `uv` creates the environment automatically on first run (via PEP-723 headers in the scripts).
 
 ```bash
-# Homebrew (falls noch nicht vorhanden)
+# Homebrew (if not installed yet)
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
 brew install uv
@@ -28,25 +30,29 @@ uv --version
 sail --version
 ```
 
-## Nutzung
+## Usage
 
 ```bash
 cd ~/repositorys/sail-cli-tools
 
-# Environment prüfen oder neu anlegen (Access Token in Zwischenablage -> Enter)
+# Check or create a sail environment (copy ISC access token to clipboard -> press Enter)
 uv run sailCliRunner.py --env <tenant-name>
 
-# Kurze Tenant-Zusammenfassung
+# Short tenant summary
 uv run sailTenantSummary.py --env <tenant-name>
-uv run sailTenantSummary.py            # aktive sail-Environment
+uv run sailTenantSummary.py            # active sail environment
 
-# Beliebiges Skript mit automatischer Environment-Prüfung starten
+# Check reachability of one or all sail environments and optionally prune expired ones
+uv run checkSailEnvs.py
+uv run checkSailEnvs.py <tenant-name>
+
+# Run any script with automatic environment verification
 uv run sailCliRunner.py --env <tenant-name> --run sailTenantSummary.py
 ```
 
-## `.env.<tenant>` (nur Metadaten)
+## `.env.<tenant>` (Metadata Only)
 
-Beispiel:
+Example:
 ```json
 {
     "baseUrl": "https://example-poc.api.identitynow-demo.com",
@@ -62,4 +68,4 @@ Beispiel:
 }
 ```
 
-`.env.*` steht in `.gitignore`.
+`.env.*` and `*.postman_environment.json` are listed in `.gitignore`.

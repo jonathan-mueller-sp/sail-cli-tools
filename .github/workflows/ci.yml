@@ -17,5 +17,5 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Syntax-Check aller Python-Skripte
+      - name: Syntax check all Python scripts
         run: python -m py_compile *.py

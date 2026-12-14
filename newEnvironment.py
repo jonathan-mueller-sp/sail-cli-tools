@@ -166,15 +166,15 @@ def read_access_token(token_file: Optional[str] = None) -> str:
     if not sys.stdin.isatty():
         return sys.stdin.read().strip()
 
-    input("Access token (JWT, 'Bearer …' oder JSON) kopieren, dann Enter drücken …")
+    input("Copy access token (JWT, 'Bearer ...', or JSON) to clipboard, then press Enter ...")
     text = read_clipboard()
     if token_input_complete(text):
         return text
     if text:
-        print("Zwischenablage enthält keinen vollständigen Token.")
+        print("Clipboard does not contain a complete token.")
         return text
 
-    print("Zwischenablage leer – bitte Token einfügen (max. 1024 Zeichen pro Zeile):")
+    print("Clipboard is empty - paste token below (max 1024 chars per line):")
     lines = []
     while True:
         try:
