@@ -342,7 +342,7 @@ def main():
     with open(myFileName, "w") as json_data:
             json.dump(myFileContent, json_data)
     # Create a Python Environment File
-    myNewClient=setPersonalAccessTokenClient("Python")
+    myNewClient=setPersonalAccessTokenClient("CLI")
     ic(myNewClient)
     if myNewClient:
         myNewClient["baseUrl"] = baseUrl
