@@ -1,25 +1,26 @@
 ---
-description: SailPoint ISC API access exclusively via sail CLI (no PAT secrets in .env files)
+description: SailPoint ISC API access exclusively via sail CLI (no PAT secrets in .env files, English only)
 alwaysApply: true
 ---
 
-# ISC API über SailPoint CLI (`sail`)
+# ISC API via SailPoint CLI (`sail`)
 
-In diesem Projekt (`sail-cli-tools`) werden **keine PAT-Secrets** in `.env.*`-Dateien gespeichert und keine eigenen OAuth-/Token-Flows mit `requests` + `getToken` gebaut.
+In this project (`sail-cli-tools`), **no PAT secrets** are stored in `.env.*` files and no custom OAuth/token flows using `requests` + `getToken` are built.
 
-## Authentifizierung & API-Aufrufe
+## Authentication & API Calls
 
-- Alle ISC-API-Aufrufe laufen über `sailCliRunner.sail_api()` bzw. `sailCliRunner.run_sail()` (intern `sail api get/post/put/patch/delete`).
-- Environments werden über `sailCliRunner.ensure_sail_env(env_name)` sichergestellt. Fehlt die Environment in `~/.sailpoint/config.yaml`, fragt sie nach einem ISC Access Token (wie `newEnvironment.py`), legt ein PAT in ISC an und registriert die Environment in `sail`.
-- Skripte mit `uv run <skript>.py --env <tenant>` ausführen (PEP-723 `# /// script` Header).
+- All ISC API calls go through `sailCliRunner.sail_api()` or `sailCliRunner.run_sail()` (backed by `sail api get/post/put/patch/delete`).
+- Environments are ensured via `sailCliRunner.ensure_sail_env(env_name)`. If the environment is missing in `~/.sailpoint/config.yaml`, it prompts for an ISC access token (as in `newEnvironment.py`), creates a PAT in ISC, and registers the environment in `sail`.
+- Run scripts with `uv run <script>.py --env <tenant>` (PEP-723 `# /// script` header).
 
-## Rolle der `.env.<tenant>`-Dateien
+## Role of `.env.<tenant>` Files
 
-- `.env.<tenant>` enthält **ausschließlich nicht-geheime Zusatzinformationen** (z. B. `sail.createdAt`, `sail.patId`, `sail.patName`, `sail.createdBy`, `owner`, Notizen).
-- Lesen/Schreiben über `load_env_metadata()` / `update_env_metadata()` aus `sailCliRunner.py`.
-- Niemals `secret` oder Access-Tokens in `.env.*`, Logs, Chat oder Commits schreiben.
+- `.env.<tenant>` contains **non-secret metadata only** (e.g. `sail.createdAt`, `sail.patId`, `sail.patName`, `sail.createdBy`, `owner`, notes).
+- Read/write via `load_env_metadata()` / `update_env_metadata()` from `sailCliRunner.py`.
+- Never write `secret` values or access tokens into `.env.*`, logs, chat, or commits.
 
-## Kommentare, Docstrings und Beispiele
+## Comments, Docstrings, Examples, and Language
 
-- In Kommentaren, Docstrings, Beispielen, README und Commit-Messages **keine echten Tenant-IDs** verwenden (z. B. echte Tenant-Namen wie `company<nummer>-poc`, Org-Namen, PAT-IDs, UUIDs, Base-URLs echter Tenants).
-- Stattdessen Platzhalter verwenden: `<tenant-name>`, `example-poc`, `https://example-poc.api.identitynow-demo.com`, `<pat-id>`.
+- Keep all code comments, docstrings, CLI prompts, README, rules, and commit messages in **English**.
+- Never include **real tenant IDs** in comments, docstrings, examples, README, or commit messages (e.g. real tenant names like `company<number>-poc`, org names, PAT IDs, UUIDs, or real tenant base URLs).
+- Always use placeholders instead: `<tenant-name>`, `example-poc`, `https://example-poc.api.identitynow-demo.com`, `<pat-id>`.
