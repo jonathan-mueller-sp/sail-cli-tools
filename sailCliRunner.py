@@ -169,6 +169,12 @@ def _prompt_and_create_env(
     else:
         print("Creating SailPoint CLI environment from access token...")
 
+    if not token_file:
+        print(
+            "Get the ISC access token from your tenant's /ui/session page, "
+            "e.g. https://<tenant-host>/ui/session"
+        )
+
     raw_token = newEnvironment.read_access_token(token_file)
     token_data = newEnvironment.decode_identity_token(raw_token)
     if not token_data:
