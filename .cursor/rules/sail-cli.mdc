@@ -19,8 +19,11 @@ In this project (`sail-cli-tools`), **no PAT secrets** are stored in `.env.*` fi
 - Read/write via `load_env_metadata()` / `update_env_metadata()` from `sailCliRunner.py`.
 - Never write `secret` values or access tokens into `.env.*`, logs, chat, or commits.
 
-## Comments, Docstrings, Examples, and Language
+## Comments, Docstrings, Skills, Examples, and Language
 
-- Keep all code comments, docstrings, CLI prompts, README, rules, and commit messages in **English**.
-- Never include **real tenant IDs** in comments, docstrings, examples, README, or commit messages (e.g. real tenant names like `company<number>-poc`, org names, PAT IDs, UUIDs, or real tenant base URLs).
-- Always use placeholders instead: `<tenant-name>`, `example-poc`, `https://example-poc.api.identitynow-demo.com`, `<pat-id>`.
+This repository is **public and shared**. Apply these rules to all code comments, docstrings, CLI prompts, README, rules, skills (`SKILL.md`), examples, and commit messages:
+
+- Write everything in **English**.
+- Never include **real tenant IDs**, org names, PAT IDs, UUIDs, or real tenant base URLs (e.g. `company<number>-poc`). Always use neutral placeholders: `<tenant-name>`, `example-poc`, `https://example-poc.api.identitynow-demo.com`, `<pat-id>`.
+- Never include **real person names, usernames, or real email addresses**. Always use neutral placeholders: `firstname.lastname@example.com`, `Jane Doe`, `username`.
+- Always use **relative paths** (e.g. `uv run inviteIscAdmin.py`, `./sail-cli-tools`). Never hardcode user-specific or absolute local paths (e.g. `/Users/<name>/...`).
