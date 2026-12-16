@@ -79,11 +79,17 @@ def run_sail(
 
 
 def parse_sail_json(output: str) -> Any:
-    """Extract JSON payload from `sail api` output (ignoring leading log lines)."""
+    """Extract JSON payload from `sail api` output (ignoring leading/trailing log lines)."""
+    decoder = json.JSONDecoder()
     lines = output.splitlines()
     for index, line in enumerate(lines):
         if line.startswith(("{", "[")):
-            return json.loads("\n".join(lines[index:]))
+            text = "\n".join(lines[index:])
+            try:
+                value, _ = decoder.raw_decode(text)
+                return value
+            except json.JSONDecodeError:
+                continue
     return None
 
 
