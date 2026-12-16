@@ -75,3 +75,14 @@ Example:
 ```
 
 `.env.*` and `*.postman_environment.json` are listed in `.gitignore`.
+
+## Contributing
+
+- `main` is protected: no direct pushes, no force pushes, and every change needs a pull request with at least one approval.
+- Development happens on the personal branch `jonathan`.
+- To release work to `main`:
+  1. Sync the branch: `git switch jonathan && git fetch origin && git merge origin/main`
+  2. Push and open a pull request into `main`: `git push origin jonathan` and `gh pr create --base main --head jonathan`
+  3. After approval, merge with **squash merge**.
+  4. Reset the branch to the new `main`: `git fetch origin && git reset --hard origin/main && git push --force-with-lease origin jonathan`
+- Do not rewrite history on `main`.
