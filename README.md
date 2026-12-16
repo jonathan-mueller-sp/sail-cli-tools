@@ -10,10 +10,12 @@ Tools for SailPoint Identity Security Cloud (ISC) powered exclusively by the Sai
 | `sailCliRunner.py` | Core helpers (`sail_api`, `run_sail`, `ensure_sail_env`, `load_env_metadata`, `update_env_metadata`). Creates missing `sail` environments from an ISC access token. |
 | `sailTenantSummary.py` | Example script: short tenant summary (sources, identity profiles, identities, transforms, and metadata). |
 | `checkSailEnvs.py` | Checks one or all `sail` environments for reachability and optionally removes expired ones after confirmation (`sail env delete` + `.env.<name>`). |
+| `inviteIscAdmin.py` | Creates an account in `ISC Admins`, grants `ORG_ADMIN`, and sends the invitation email (validates email syntax + DNS MX/A). |
 | `newEnvironment.py` | Reads an ISC access token (clipboard, file, or stdin) and decodes it. |
 | `newSailCli.py` | Drives the interactive `sail env create` prompt sequence. |
 | `.cursor/rules/sail-cli.mdc` | Cursor project rule. |
 | `.cursor/skills/sail-cli-workflow/SKILL.md` | Cursor agent skill for managing `sail` environments and authoring new scripts. |
+| `.cursor/skills/invite-isc-admin/SKILL.md` | Cursor agent skill for inviting ISC admins via `inviteIscAdmin.py`. |
 
 ## Setup on a Fresh Mac
 
@@ -33,7 +35,7 @@ sail --version
 ## Usage
 
 ```bash
-cd ~/repositorys/sail-cli-tools
+cd sail-cli-tools
 
 # Check or create a sail environment (copy ISC access token to clipboard -> press Enter)
 uv run sailCliRunner.py --env <tenant-name>
@@ -45,6 +47,10 @@ uv run sailTenantSummary.py            # active sail environment
 # Check reachability of one or all sail environments and optionally prune expired ones
 uv run checkSailEnvs.py
 uv run checkSailEnvs.py <tenant-name>
+
+# Invite a new ISC Admin (prompts for email if -m is omitted)
+uv run inviteIscAdmin.py -e <tenant-name>
+uv run inviteIscAdmin.py -e <tenant-name> -m firstname.lastname@example.com
 
 # Run any script with automatic environment verification
 uv run sailCliRunner.py --env <tenant-name> --run sailTenantSummary.py
