@@ -19,6 +19,13 @@ In this project (`sail-cli-tools`), **no PAT secrets** are stored in `.env.*` fi
 - Read/write via `load_env_metadata()` / `update_env_metadata()` from `sailCliRunner.py`.
 - Never write `secret` values or access tokens into `.env.*`, logs, chat, or commits.
 
+## Git Workflow
+
+- `main` is protected: never push to `main` directly; changes arrive only through a pull request with an approval.
+- Work on the personal branch `jonathan`. Before opening a pull request, merge `origin/main` into `jonathan` (do not rebase; the branch is already pushed).
+- Pull requests into `main` are squash-merged. After a merge, reset `jonathan` to `origin/main` with `--force-with-lease`.
+- Never rewrite history on `main`.
+
 ## Comments, Docstrings, Skills, Examples, and Language
 
 This repository is **public and shared**. Apply these rules to all code comments, docstrings, CLI prompts, README, rules, skills (`SKILL.md`), examples, and commit messages:
